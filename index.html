@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALVARADO COMERCIAL | Precios de Mayorista</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES Y RESET --- */
+        :root {
+            --primary: #111111; /* Negro elegante */
+            --accent: #e63946;  /* Rojo Alvarado */
+            --whatsapp: #25d366;
+            --text-dark: #1a1a1a;
+            --text-light: #f4f4f4;
+            --bg-light: #ffffff;
+            --gray-soft: #f8f9fa;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- UTILIDADES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        /* --- HEADER / NAV --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        /* --- HERO --- */
+        .hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, #ffffff 0%, #f2f2f2 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* --- BENEFICIOS --- */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- PRODUCTOS --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            border-color: var(--accent);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .price-table {
+            width: 100%;
+            margin-bottom: 20px;
+            border-collapse: collapse;
+        }
+
+        .price-table td {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .price-table td:last-child {
+            text-align: right;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .price-tag {
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        /* --- CLIENTES OBJETIVO --- */
+        .target-list {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .target-item {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .target-item i {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* --- CTA FINAL --- */
+        .cta-section {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            border-radius: 30px;
+            padding: 60px 40px;
+            margin-bottom: 80px;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-giant {
+            font-size: 1.5rem;
+            padding: 20px 50px;
+            margin-top: 30px;
+        }
+
+        /* --- CONTACTO & MAPA --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- BOTÓN FLOTANTE MÓVIL --- */
+        .mobile-sticky-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            z-index: 9999;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .hero-btns { flex-direction: column; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .mobile-sticky-bar { display: block; }
+            section { padding: 50px 0; }
+            .cta-section h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">ALVARADO<span>COMERCIAL</span></div>
+                <a href="https://wa.me/18097812165?text=Hola%20quiero%20precios%20de%20mayorista" class="btn btn-whatsapp">WhatsApp</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>🏪 Precios de mayorista<br>en tu zona</h1>
+            <p>📦 Compra por caja y ahorra más hoy mismo.</p>
+            <div class="hero-btns">
+                <a href="https://wa.me/18097812165?text=Hola%20quiero%20precios%20de%20mayorista" class="btn btn-whatsapp">👉 Escribir por WhatsApp</a>
+                <a href="#productos" class="btn btn-outline">Ver ofertas</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section id="beneficios">
+        <div class="container">
+            <h2 class="section-title">¿Por qué comprar en Alvarado Comercial?</h2>
+            <p style="text-align: center; margin-top: -40px; margin-bottom: 40px; color: #666;">Compra al mayor sin salir de tu negocio. Nosotros te llevamos el pedido.</p>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-icon">💰</span>
+                    <h3>Precios más bajos</h3>
+                    <p>Optimiza tu inversión con precios por volumen.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">📦</span>
+                    <h3>Venta por Caja</h3>
+                    <p>Disponibilidad de paquetes y cajas completas.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🚚</span>
+                    <h3>Delivery en la Zona</h3>
+                    <p>Recibe tus productos en la puerta de tu negocio.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🏪</span>
+                    <h3>Suplimos tu negocio</h3>
+                    <p>Surtido constante para que nunca te falte nada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" style="background-color: var(--gray-soft);">
+        <div class="container">
+            <h2 class="section-title">Nuestros productos más pedidos</h2>
+            <div class="products-grid">
+                
+                <!-- Producto 1 -->
+                <div class="product-card">
+                    <img src="https://placehold.co/600x400/111/fff?text=Arroz+Premium" alt="Arroz" class="product-img">
+                    <div class="product-info">
+                        <h3>Arroz Premium (Saco)</h3>
+                        <table class="price-table">
+                            <tr><td>Unidad</td><td>RD$50</td></tr>
+                            <tr><td>Paquete</td><td>RD$270</td></tr>
+                            <tr><td>Caja / Saco</td><td class="price-tag">RD$480</td></tr>
+                        </table>
+                        <a href="https://wa.me/18097812165?text=Hola%2C%20quiero%20pedir%20Arroz%20al%20por%20mayor" class="btn btn-whatsapp" style="width: 100%;">Pedir por WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card">
+                    <img src="https://placehold.co/600x400/111/fff?text=Aceite+Vegetal" alt="Aceite" class="product-img">
+                    <div class="product-info">
+                        <h3>Aceite Vegetal</h3>
+                        <table class="price-table">
+                            <tr><td>Unidad</td><td>RD$125</td></tr>
+                            <tr><td>Paquete (6 ud)</td><td>RD$700</td></tr>
+                            <tr><td>Caja (12 ud)</td><td class="price-tag">RD$1,350</td></tr>
+                        </table>
+                        <a href="https://wa.me/18097812165?text=Hola%2C%20quiero%20pedir%20Aceite%20al%20por%20mayor" class="btn btn-whatsapp" style="width: 100%;">Pedir por WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card">
+                    <img src="https://placehold.co/600x400/111/fff?text=Café+Molido" alt="Café" class="product-img">
+                    <div class="product-info">
+                        <h3>Café Molido 1lb</h3>
+                        <table class="price-table">
+                            <tr><td>Unidad</td><td>RD$210</td></tr>
+                            <tr><td>Paquete</td><td>RD$1,200</td></tr>
+                            <tr><td>Caja</td><td class="price-tag">RD$2,300</td></tr>
+                        </table>
+                        <a href="https://wa.me/18097812165?text=Hola%2C%20quiero%20pedir%20Cafe%20al%20por%20mayor" class="btn btn-whatsapp" style="width: 100%;">Pedir por WhatsApp</a>
+                    </div>
+                </div>
+
+            </div>
+            <p style="text-align: center; margin-top: 40px; font-weight: 600; font-size: 1.2rem;">
+                🚨 Mientras más compras, más ahorras. Pide por caja y baja tu costo.
+            </p>
+        </div>
+    </section>
+
+    <!-- Clientes Objetivo -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Si tienes un negocio, este es tu lugar</h2>
+            <div style="text-align: center; margin-bottom: 50px;">
+                <p>Trabajamos con dueños de negocio que necesitan buen precio, buen surtido y entrega rápida.</p>
+            </div>
+            <div class="target-list">
+                <div class="target-item"><i>🏬</i><strong>Colmados</strong></div>
+                <div class="target-item"><i>☕</i><strong>Cafeterías</strong></div>
+                <div class="target-item"><i>🧍</i><strong>Vendedores</strong></div>
+                <div class="target-item"><i>🏪</i><strong>Negocios Pequeños</strong></div>
+            </div>
+            <p style="text-align: center; margin-top: 40px; font-style: italic;">Sea cual sea tu negocio, te ayudamos a comprar más barato.</p>
+        </div>
+    </section>
+
+    <!-- CTA FUERTE -->
+    <section class="container">
+        <div class="cta-section">
+            <h2>🚨 Ahorra comprando por caja hoy mismo</h2>
+            <p>Escríbenos ahora y te pasamos la lista de precios de mayorista al instante.</p>
+            <a href="https://wa.me/18097812165?text=Hola%20quiero%20precios%20de%20mayorista" class="btn btn-whatsapp btn-giant">👉 Escribir ahora por WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" style="background: var(--gray-soft);">
+        <div class="container">
+            <h2 class="section-title">Visítanos o contáctanos</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Estamos cerca de ti</h3>
+                    <p>📍 <strong>Dirección:</strong> Ciudad Satélite Duarte</p>
+                    <p>📞 <strong>Teléfono:</strong> 809-781-2165</p>
+                    <br>
+                    <div class="hero-btns" style="justify-content: flex-start;">
+                        <a href="https://www.google.com/maps?q=Ciudad+Satélite+Duarte" target="_blank" class="btn btn-outline">Abrir en Google Maps</a>
+                        <a href="https://wa.me/18097812165" class="btn btn-whatsapp">Escribir por WhatsApp</a>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <!-- Placeholder de Mapa -->
+                    <div style="width: 100%; height: 300px; background: #ddd; border-radius: 20px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px;">
+                        📍 Ubicación: Ciudad Satélite Duarte<br>Mapa interactivo cargando...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 40px 0; background: var(--primary); color: white;">
+        <div class="container">
+            <div class="logo" style="color: white; margin-bottom: 10px;">ALVARADO<span>COMERCIAL</span></div>
+            <p>© 2024 - Tu Aliado Mayorista. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Barra fija móvil -->
+    <div class="mobile-sticky-bar">
+        <a href="https://wa.me/18097812165?text=Hola%20quiero%20precios%20de%20mayorista" class="btn btn-whatsapp" style="display: block; width: 100%;">
+            💬 ¡Pedir Precios Mayoristas Ahora!
+        </a>
+    </div>
+
+</body>
+</html>
